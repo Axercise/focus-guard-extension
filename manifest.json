@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Guard - บล็อกเว็บไซต์เสียสมาธิ",
+  "version": "1.0.0",
+  "description": "บล็อกเว็บไซต์ที่ทำให้คุณเสียสมาธิ พร้อมโหมดเข้มป้องกันการปลดบล็อกกลางคัน",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "alarms",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Focus Guard"
+  },
+  "options_page": "options.html"
+}

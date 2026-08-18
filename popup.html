@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<title>Focus Guard</title>
+<style>
+  :root {
+    --bg: #14161a;
+    --panel: #1d2026;
+    --accent: #6c8cff;
+    --accent-soft: rgba(108,140,255,0.15);
+    --text: #e9ebf1;
+    --muted: #9aa0ad;
+    --danger: #ff6b6b;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    width: 320px;
+    font-family: -apple-system, "Segoe UI", "Noto Sans Thai", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .header {
+    padding: 16px 16px 8px;
+  }
+  .header h1 {
+    font-size: 16px;
+    margin: 0 0 2px;
+    font-weight: 700;
+  }
+  .header p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .current-site {
+    margin: 10px 16px;
+    padding: 12px;
+    background: var(--panel);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .current-site .domain {
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .btn-block {
+    background: var(--accent);
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .btn-block:hover { filter: brightness(1.1); }
+  .btn-block:disabled {
+    background: #3a3d45;
+    color: var(--muted);
+    cursor: default;
+  }
+  .list {
+    margin: 12px 16px 16px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .list-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: var(--panel);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+  }
+  .item .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lock-badge {
+    font-size: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 999px;
+  }
+  .remove-btn {
+    background: transparent;
+    color: var(--danger);
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  .remove-btn:disabled {
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+  .empty {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    padding: 16px 0;
+  }
+  .footer {
+    padding: 10px 16px 16px;
+    border-top: 1px solid #2a2d34;
+  }
+  .footer a {
+    color: var(--accent);
+    font-size: 12px;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🛡️ Focus Guard</h1>
+    <p>บล็อกเว็บไซต์ที่ทำให้เสียสมาธิ</p>
+  </div>
+
+  <div class="current-site">
+    <span class="domain" id="currentDomain">กำลังโหลด...</span>
+    <button class="btn-block" id="blockCurrentBtn">+ บล็อกเว็บนี้</button>
+  </div>
+
+  <div class="list">
+    <p class="list-title">เว็บที่ถูกบล็อก</p>
+    <div id="siteList"></div>
+  </div>
+
+  <div class="footer">
+    <a href="#" id="openOptions">⚙ จัดการทั้งหมด / ตั้งโหมดเข้ม</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

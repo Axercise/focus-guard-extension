@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<title>ถูกบล็อก - Focus Guard</title>
+<style>
+  :root {
+    --bg: #0f1114;
+    --panel: #1a1d23;
+    --accent: #6c8cff;
+    --text: #eef0f5;
+    --muted: #9aa0ad;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, "Segoe UI", "Noto Sans Thai", sans-serif;
+    background: radial-gradient(circle at top, #1b1e25, var(--bg));
+    color: var(--text);
+  }
+  .card {
+    text-align: center;
+    max-width: 420px;
+    padding: 40px;
+  }
+  .icon { font-size: 56px; margin-bottom: 12px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p.domain {
+    font-size: 14px;
+    color: var(--accent);
+    margin: 0 0 16px;
+    word-break: break-all;
+  }
+  p.msg { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 28px; }
+  button {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid #333743;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  button:hover { border-color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🛡️</div>
+    <h1>เว็บนี้ถูกบล็อกไว้แล้ว</h1>
+    <p class="domain" id="domainText"></p>
+    <p class="msg">คุณตั้งค่าให้บล็อกเว็บนี้เพื่อไม่ให้เสียสมาธิ<br/>กลับไปโฟกัสกับงานที่สำคัญกว่ากันเถอะ 💪</p>
+    <button onclick="window.close()">ปิดแท็บนี้</button>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const site = params.get('site');
+    if (site) {
+      document.getElementById('domainText').textContent = site;
+    }
+  </script>
+</body>
+</html>

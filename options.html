@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<title>Focus Guard - ตั้งค่า</title>
+<style>
+  :root {
+    --bg: #0f1114;
+    --panel: #1a1d23;
+    --panel2: #22262e;
+    --accent: #6c8cff;
+    --accent-soft: rgba(108,140,255,0.15);
+    --text: #eef0f5;
+    --muted: #9aa0ad;
+    --danger: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", "Noto Sans Thai", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .wrap { width: 100%; max-width: 640px; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+  .card {
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .card h2 {
+    font-size: 14px;
+    margin: 0 0 14px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .add-row {
+    display: flex;
+    gap: 8px;
+  }
+  input[type="text"] {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #333743;
+    background: var(--panel2);
+    color: var(--text);
+    font-size: 14px;
+  }
+  input[type="text"]:focus { outline: 2px solid var(--accent); }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  td, th { padding: 10px 8px; font-size: 13px; text-align: left; }
+  th { color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; }
+  tr:not(:last-child) td { border-bottom: 1px solid #2a2e36; }
+  .lock-badge {
+    font-size: 11px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  select {
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid #333743;
+    font-size: 12px;
+  }
+  .action-btn {
+    background: transparent;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .lock-btn { color: var(--accent); }
+  .remove-btn { color: var(--danger); }
+  .action-btn:disabled { color: var(--muted); cursor: not-allowed; }
+  .empty { color: var(--muted); font-size: 13px; padding: 12px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🛡️ Focus Guard - ตั้งค่า</h1>
+  <p class="sub">จัดการรายชื่อเว็บไซต์ที่ต้องการบล็อก และตั้งโหมดเข้มเพื่อป้องกันใจอ่อน</p>
+
+  <div class="card">
+    <h2>เพิ่มเว็บไซต์ที่ต้องการบล็อก</h2>
+    <div class="add-row">
+      <input type="text" id="domainInput" placeholder="เช่น facebook.com, youtube.com, x.com" />
+      <button class="btn-primary" id="addBtn">+ เพิ่ม</button>
+    </div>
+    <p class="hint">ใส่ชื่อโดเมนเท่านั้น ไม่ต้องมี https:// — จะบล็อกทุกหน้าในโดเมนนั้นและซับโดเมนโดยอัตโนมัติ</p>
+  </div>
+
+  <div class="card">
+    <h2>รายชื่อเว็บที่ถูกบล็อก</h2>
+    <table>
+      <thead>
+        <tr><th>เว็บไซต์</th><th>สถานะ</th><th>โหมดเข้ม</th><th></th></tr>
+      </thead>
+      <tbody id="siteTableBody"></tbody>
+    </table>
+    <p class="empty" id="emptyMsg" style="display:none;">ยังไม่มีเว็บที่ถูกบล็อก เพิ่มด้านบนได้เลย</p>
+  </div>
+</div>
+
+<script src="options.js"></script>
+</body>
+</html>
